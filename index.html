@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Restaurant | Online Order</title>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    let restaurantData = {};
+    async function loadData() {
+      const res = await fetch('data.json');
+      restaurantData = await res.json();
+      document.getElementById('restaurantName').textContent = restaurantData.restaurantName;
+      document.getElementById('contactNumber').textContent = restaurantData.contactNumber;
+      document.getElementById('contactNumber').href = `tel:${restaurantData.contactNumber}`;
+      document.getElementById('liveLocation').href = restaurantData.liveLocation;
+      document.getElementById('websiteQR').src = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(restaurantData.websiteUrl)}`;
+      document.getElementById('websiteQR').alt = `QR Code for ${restaurantData.restaurantName}`;
+      renderMenu();
+    }
+    function orderOnWhatsApp(item) {
+      const phone = restaurantData.contactNumber || '';
+      const message = encodeURIComponent(`Hi, I want to order: ${item}`);
+      window.open(`https://wa.me/${phone}?text=${message}`, '_blank');
+    }
+    function renderMenu() {
+      const menuDiv = document.getElementById('menuList');
+      menuDiv.innerHTML = '';
+      (restaurantData.menu || []).forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'item';
+        div.innerHTML = `
+          <img src="${item.image}" alt="${item.name}" onerror="this.src='images/placeholder.jpg'">
+          <h3>${item.name}</h3>
+          <p>₹${item.price}</p>
+          <button onclick=\"orderOnWhatsApp('${item.name}')\">Order on WhatsApp</button>
+        `;
+        menuDiv.appendChild(div);
+      });
+    }
+    window.onload = loadData;
+  </script>
+</head>
+<body>
+  <header>
+    <h1 id="restaurantName">Your Restaurant Name</h1>
+    <p>Order Fresh Food Online</p>
+  </header>
+  <nav>
+    <a href="#menu">Menu</a>
+    <a href="#contact">Contact</a>
+    <a id="liveLocation" href="#" target="_blank">Live Location</a>
+  </nav>
+  <section id="menu">
+    <h2>Menu</h2>
+    <div class="menu" id="menuList">
+      <!-- Menu items will be loaded here -->
+    </div>
+    <div class="qr-section">
+      <h2>Scan to Visit Our Website</h2>
+      <img id="websiteQR" src="" alt="QR Code for Restaurant Website" />
+      <p>Scan this QR code to visit our website!</p>
+    </div>
+  </section>
+  <section id="contact" class="contact-section">
+    <h2>Contact Us</h2>
+    <p>Call us: <a id="contactNumber" href="#">Loading...</a></p>
+  </section>
+  <footer>
+    <p>© 2026 <span id="restaurantNameFooter">Your Restaurant</span></p>
+  </footer>
+</body>
+</html>

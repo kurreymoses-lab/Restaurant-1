@@ -1,0 +1,87 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: #fff;
+}
+header {
+  background: #ff5722;
+  color: #fff;
+  padding: 20px;
+  text-align: center;
+}
+nav {
+  background: #fff3e0;
+  padding: 10px 0;
+  text-align: center;
+}
+nav a {
+  color: #ff5722;
+  text-decoration: none;
+  margin: 0 15px;
+  font-weight: bold;
+  font-size: 1.1em;
+}
+nav a:hover {
+  text-decoration: underline;
+}
+section {
+  padding: 20px;
+}
+.menu {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+}
+.item {
+  border: 1px solid #ddd;
+  padding: 15px;
+  border-radius: 10px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.item img {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+button {
+  background: #ff5722;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+footer {
+  text-align: center;
+  padding: 15px;
+  background: #f2f2f2;
+}
+.qr-section {
+  text-align: center;
+  margin-top: 30px;
+}
+.contact-section {
+  background: #fff3e0;
+  padding: 20px;
+  border-radius: 10px;
+  margin: 30px auto 0 auto;
+  max-width: 400px;
+  text-align: center;
+}
+@media (max-width: 600px) {
+  .menu {
+    grid-template-columns: 1fr;
+  }
+  header, section, .contact-section {
+    padding: 10px;
+  }
+  nav {
+    font-size: 0.95em;
+  }
+}

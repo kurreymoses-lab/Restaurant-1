@@ -1,0 +1,33 @@
+{
+  "restaurantName": "Your Restaurant Name",
+  "contactNumber": "919999999999",
+  "websiteUrl": "https://your-restaurant-website.com",
+  "liveLocation": "https://maps.google.com/?q=Your+Restaurant+Location",
+  "menu": [
+    {
+      "name": "Paneer Butter Masala",
+      "price": 180,
+      "image": "images/paneer-butter-masala.jpg"
+    },
+    {
+      "name": "Veg Biryani",
+      "price": 150,
+      "image": "images/veg-biryani.jpg"
+    },
+    {
+      "name": "Dal Tadka",
+      "price": 120,
+      "image": "images/dal-tadka.jpg"
+    },
+    {
+      "name": "Butter Naan",
+      "price": 40,
+      "image": "images/butter-naan.jpg"
+    },
+    {
+      "name": "Gulab Jamun",
+      "price": 60,
+      "image": "images/gulab-jamun.jpg"
+    }
+  ]
+}
